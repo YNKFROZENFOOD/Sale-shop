@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YNKFROZENFOOD — สั่งซื้ออาหารทะเลแช่แข็ง</title>
+<meta name="description" content="อาหารทะเลแช่แข็งสดใหม่ ส่งตรงถึงบ้าน สั่งออนไลน์ได้ตลอด 24 ชั่วโมง">
+<meta name="theme-color" content="#0e2a63">
+
+<!-- ภาพกับข้อความที่จะขึ้นตอนแปะลิงก์ในไลน์หรือเฟซบุ๊ก -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="YNKFROZENFOOD — สั่งซื้ออาหารทะเลแช่แข็ง">
+<meta property="og:description" content="อาหารทะเลแช่แข็งสดใหม่ ส่งตรงถึงบ้าน สั่งออนไลน์ได้ตลอด 24 ชั่วโมง">
+<meta property="og:locale" content="th_TH">
+<!-- อยากให้มีรูปตอนแปะลิงก์ ใส่ลิงก์รูปตรงนี้ (ขนาดแนะนำ 1200x630)
+<meta property="og:image" content="https://ynkfrozenfood.github.io/Sale-shop/cover.jpg"> -->
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+
+<style>
+  html, body { margin:0; padding:0; height:100%; background:#f3f7fd; overflow:hidden; }
+  iframe { position:fixed; inset:0; width:100%; height:100%; border:0; display:block; }
+  #load {
+    position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:16px; background:#f3f7fd; color:#0e2a63; z-index:5;
+    font-family:'Prompt',-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;
+  }
+  #load.hide { opacity:0; pointer-events:none; transition:opacity .35s; }
+  .spin { width:38px; height:38px; border:4px solid #cfe0fb; border-top-color:#1f5fd6; border-radius:50%; animation:sp .8s linear infinite; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+  #load b { font-size:17px; font-weight:600; }
+  #load small { color:#6b7a95; font-size:13.5px; }
+  #alt { display:none; text-align:center; max-width:340px; padding:0 20px; line-height:1.9; }
+  #alt a {
+    display:inline-block; margin-top:12px; background:#1fa45a; color:#fff; text-decoration:none;
+    padding:13px 26px; border-radius:12px; font-weight:600; font-size:16px;
+  }
+</style>
+</head>
+<body>
+
+<div id="load">
+  <div class="spin"></div>
+  <b>กำลังเปิดหน้าร้าน...</b>
+  <small>YNKFROZENFOOD</small>
+  <div id="alt">
+    หน้าร้านเปิดในหน้านี้ไม่ได้<br>
+    กดปุ่มข้างล่างเพื่อเปิดในเบราว์เซอร์แทนค่ะ
+    <br><a id="altLink" href="#" target="_blank" rel="noopener">เปิดหน้าร้าน</a>
+  </div>
+</div>
+
+<iframe id="shop" title="หน้าร้าน YNKFROZENFOOD"
+        allow="clipboard-write; camera"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+<script>
+/* =================================================================
+   ใส่ลิงก์หน้าร้านที่ได้จาก Apps Script ตรงนี้ที่เดียว
+   เอามาจาก: โปรเจกต์หน้าร้าน → Deploy → จัดการการทำให้ใช้งานได้ → คัดลอก URL เว็บแอป
+   หน้าตาจะประมาณ https://script.google.com/macros/s/AKfycb..../exec
+================================================================= */
+var SHOP_URL = 'https://script.google.com/macros/s/AKfycbxY12scDrr8jAeHqk-ANNtqeicBcxJ6BGiEeJwkHC1KnMS-zovxq0CnwdfLH1VYS-kXbA/exec';
+
+(function () {
+  var load = document.getElementById('load');
+  var frame = document.getElementById('shop');
+  var alt = document.getElementById('alt');
+  var altLink = document.getElementById('altLink');
+
+  if (!SHOP_URL) {
+    load.querySelector('b').textContent = 'ยังไม่ได้ใส่ลิงก์หน้าร้าน';
+    load.querySelector('small').textContent = 'แก้ไฟล์ index.html บรรทัด SHOP_URL';
+    load.querySelector('.spin').style.display = 'none';
+    return;
+  }
+
+  altLink.href = SHOP_URL;
+  frame.src = SHOP_URL;
+
+  var done = false;
+  frame.addEventListener('load', function () {
+    done = true;
+    load.classList.add('hide');
+    setTimeout(function () { load.style.display = 'none'; }, 400);
+  });
+
+  /* บางเบราว์เซอร์ในแอป (ไลน์ เฟซบุ๊ก) ไม่ยอมให้ฝังหน้าเว็บอื่น
+     ถ้าเกิน 8 วินาทีแล้วยังไม่ขึ้น ให้ปุ่มเปิดตรงแทน */
+  setTimeout(function () {
+    if (done) return;
+    load.querySelector('.spin').style.display = 'none';
+    load.querySelector('b').style.display = 'none';
+    load.querySelector('small').style.display = 'none';
+    alt.style.display = 'block';
+  }, 8000);
+})();
+</script>
+</body>
+</html>
